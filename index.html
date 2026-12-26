@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Rocha’s English Class: NWEA MAP English Test 2</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'Segoe UI', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            jags: {
+              teal: '#006778',
+              tealLight: '#008C9E',
+              gold: '#D7A22A',
+              goldBright: '#F2C14E',
+              black: '#101820',
+              dark: '#0A0F14',
+              slate: '#9F792C'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 3D Tactile Buttons */
+    .btn-3d {
+      position: relative;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+    .btn-3d-teal {
+      background: linear-gradient(180deg, #008299 0%, #006778 100%);
+      color: #ffffff;
+      border-bottom: 4px solid #00434F;
+      box-shadow: 0 5px 12px rgba(0, 103, 120, 0.35), inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+    .btn-3d-teal:active:not(:disabled) {
+      border-bottom-width: 1px;
+      box-shadow: 0 2px 5px rgba(0, 103, 120, 0.3);
+    }
+    .btn-3d-gold {
+      background: linear-gradient(180deg, #E8B84B 0%, #D7A22A 100%);
+      color: #101820;
+      border-bottom: 4px solid #966D13;
+      box-shadow: 0 5px 12px rgba(215, 162, 42, 0.35), inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+    .btn-3d-gold:active:not(:disabled) {
+      border-bottom-width: 1px;
+      box-shadow: 0 2px 5px rgba(215, 162, 42, 0.3);
+    }
+    .btn-3d-dark {
+      background: linear-gradient(180deg, #27323F 0%, #101820 100%);
+      color: #ffffff;
+      border-bottom: 4px solid #05080B;
+      box-shadow: 0 5px 12px rgba(16, 24, 32, 0.35), inset 0 1px 0 rgba(255,255,255,0.18);
+    }
+    .btn-3d-dark:active:not(:disabled) {
+      border-bottom-width: 1px;
+      box-shadow: 0 2px 5px rgba(16, 24, 32, 0.3);
+    }
+    .btn-3d-emerald {
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      color: #ffffff;
+      border-bottom: 4px solid #047857;
+      box-shadow: 0 5px 12px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+    .btn-3d-emerald:active:not(:disabled) {
+      border-bottom-width: 1px;
+    }
+
+    /* Shiny glowing Jacksonville Jaguars Teal/Gold Border */
+    .shiny-jags-border {
+      border: 2px solid #008C9E;
+      box-shadow: 0 0 8px rgba(0, 140, 158, 0.55), 0 0 16px rgba(215, 162, 42, 0.25), inset 0 0 6px rgba(0, 103, 120, 0.12);
+      transition: box-shadow 0.22s ease, border-color 0.22s ease, transform 0.12s ease;
+    }
+    .shiny-jags-border:focus,
+    .shiny-jags-border:focus-within {
+      outline: none;
+      border-color: #D7A22A;
+      box-shadow: 0 0 12px rgba(215, 162, 42, 0.8), 0 0 24px rgba(0, 140, 158, 0.45), inset 0 0 8px rgba(215, 162, 42, 0.2);
+    }
+
+    /* Animated shimmer on progress bar */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .progress-shimmer {
+      background: linear-gradient(90deg, #006778 0%, #D7A22A 50%, #006778 100%);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+
+    /* Option Card Selected State: light transparent Jaguars Teal */
+    .option-card {
+      transition: all 0.16s ease;
+      border-bottom-width: 4px !important;
+    }
+    .option-card:not(.locked):hover {
+      transform: translateY(-1px);
+    }
+    .option-selected {
+      background-color: rgba(0, 103, 120, 0.18) !important;
+      border-color: #008C9E !important;
+      box-shadow: 0 0 12px rgba(0, 140, 158, 0.65), 0 0 18px rgba(215, 162, 42, 0.35), inset 0 0 8px rgba(0, 103, 120, 0.18) !important;
+    }
+    .dark .option-selected {
+      background-color: rgba(0, 140, 158, 0.30) !important;
+    }
+    .option-correct {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+      border-color: #10B981 !important;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.45) !important;
+    }
+    .option-incorrect {
+      background-color: rgba(239, 68, 68, 0.16) !important;
+      border-color: #EF4444 !important;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.45) !important;
+    }
+
+    /* Print Styling: Start cleanly at the very top of page 1 */
+    @media print {
+      @page { margin: 0.4in; size: auto; }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #101820 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+      #section-results {
+        display: block !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        page-break-before: avoid !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-jags-dark dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- TOP STICKY HEADER -->
+  <header class="no-print sticky top-0 z-40 bg-jags-black text-white border-b-4 border-jags-gold shadow-xl">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Jacksonville Jaguars inspired shield SVG -->
+        <svg class="w-10 h-10 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3 L42 10 V24 C42 35 33 43 24 46 C15 43 6 35 6 24 V10 L24 3 Z" fill="#006778" stroke="#D7A22A" stroke-width="3"/>
+          <path d="M16 17 L24 12 L32 17 L29 30 L24 35 L19 30 Z" fill="#101820" stroke="#D7A22A" stroke-width="1.8"/>
+          <circle cx="20.5" cy="21" r="2" fill="#D7A22A"/>
+          <circle cx="27.5" cy="21" r="2" fill="#D7A22A"/>
+          <path d="M20 27 Q24 30 28 27" stroke="#00B4C5" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1 class="text-base sm:text-xl font-black tracking-tight text-jags-goldBright leading-tight">
+            Mr. Rocha’s English Class: NWEA MAP English Test 2
+          </h1>
+          <p class="text-[11px] sm:text-xs text-teal-200 font-medium">
+            Jacksonville Jaguars Edition • Reading &amp; Language in Use • RIT Estimator
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark or light mode"
+          class="btn-3d btn-3d-dark flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-jags-goldBright border border-jags-gold/40">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label" class="hidden sm:inline">Dark Mode</span>
+        </button>
+        <button type="button" onclick="submitAndShowResults()"
+          class="btn-3d btn-3d-gold px-3 sm:px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm">
+          Submit / View Results
+        </button>
+      </div>
+    </div>
+
+    <!-- Overall Progress Bar -->
+    <div class="bg-slate-950 border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-3">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-jags-gold whitespace-nowrap">Progress</span>
+        <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-jags-teal/60">
+          <div id="overall-progress-bar" class="h-full progress-shimmer rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <span id="overall-progress-text" class="text-xs font-extrabold text-teal-300 whitespace-nowrap">0%</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-jags-black/95 border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-2 sm:px-4 flex overflow-x-auto gap-1.5 py-1.5">
+        <button type="button" data-tab="intro" onclick="goToSection('intro')"
+          class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition bg-jags-teal text-white border border-jags-gold">
+          1. Intro
+        </button>
+        <button type="button" data-tab="reading" onclick="goToSection('reading')"
+          class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition text-slate-300 hover:bg-slate-800">
+          2. Activity 1: Reading
+        </button>
+        <button type="button" data-tab="language" onclick="goToSection('language')"
+          class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition text-slate-300 hover:bg-slate-800">
+          3. Activity 2: Language in Use
+        </button>
+        <button type="button" data-tab="results" onclick="submitAndShowResults()"
+          class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition text-slate-300 hover:bg-slate-800">
+          4. Results Dashboard
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== SECTION 1: INTRODUCTION ==================== -->
+    <section id="section-intro" class="app-section space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden border border-slate-200 dark:border-jags-teal/40">
+        <div class="bg-gradient-to-r from-jags-black via-jags-teal to-jags-black text-white px-6 py-5 border-b-4 border-jags-gold flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-jags-gold text-jags-black text-[11px] font-black uppercase tracking-wider mb-2">
+              Test 2 • Game Day Prep
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Welcome to Mr. Rocha’s English Class</h2>
+            <p class="text-teal-100 text-sm sm:text-base mt-1">
+              Build endurance, reading precision, and grammar mastery for the <strong class="text-jags-goldBright">NWEA MAP Growth</strong> assessment.
+            </p>
+          </div>
+          <div class="text-left sm:text-right shrink-0">
+            <div class="text-xs uppercase tracking-wider text-teal-200 font-bold">Real MAP Format</div>
+            <div class="text-lg font-black text-jags-goldBright">43 Qs / Full Test</div>
+            <div class="text-xs text-slate-200">Practice (10 Qs) • Test (43 Qs)</div>
+          </div>
+        </div>
+
+        <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Image1 Container: ONLY SHOWN IN INTRODUCTION with multi-extension fallback probes -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="w-full rounded-xl overflow-hidden border-2 border-jags-gold bg-jags-black p-2 shadow-lg">
+              <img id="intro-image1" src="Image1.jpg" alt="Mr. Rocha's English Class Banner"
+                class="object-contain max-w-full w-full h-auto max-h-80 rounded-lg mx-auto" />
+              <!-- Sleek Jaguars fallback banner shown only if all image extensions fail -->
+              <div id="intro-image-fallback" class="hidden w-full py-12 px-4 rounded-lg bg-gradient-to-br from-jags-black via-jags-teal to-jags-black text-center border border-jags-gold/60">
+                <div class="text-jags-goldBright font-black text-xl sm:text-2xl tracking-tight">Mr. Rocha’s English Class</div>
+                <div class="text-teal-100 font-bold text-sm mt-1">NWEA MAP English Test 2</div>
+                <div class="inline-block mt-3 px-3 py-1 rounded-full bg-jags-gold text-jags-black text-xs font-black uppercase tracking-wider">Duval • Focus • Growth</div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 text-center font-medium">
+              Mr. Rocha’s Classroom • Discipline • Execution • Growth
+            </p>
+          </div>
+
+          <!-- Student Info + Overview -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="student-name" class="block text-sm font-bold mb-1.5 text-slate-800 dark:text-slate-200">
+                  Student Name
+                </label>
+                <input id="student-name" type="text" placeholder="Type your full name..."
+                  class="shiny-jags-border w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold placeholder-slate-400" />
+              </div>
+              <div>
+                <label for="test-date" class="block text-sm font-bold mb-1.5 text-slate-800 dark:text-slate-200">
+                  Select Date
+                </label>
+                <input id="test-date" type="date"
+                  class="shiny-jags-border w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold" />
+              </div>
+            </div>
+
+            <div class="bg-slate-50 dark:bg-slate-800/75 rounded-xl p-4 border border-slate-200 dark:border-jags-teal/40 space-y-2.5 text-sm sm:text-base leading-relaxed">
+              <h3 class="font-extrabold text-jags-teal dark:text-jags-goldBright flex items-center gap-2">
+                <span>📋</span> Test 2 Overview
+              </h3>
+              <p class="text-slate-700 dark:text-slate-300">
+                Both <strong>Activity 1: NWEA MAP Reading</strong> and <strong>Activity 2: NWEA MAP Language in Use</strong> include a <strong>Practice Version (10 questions)</strong> and a <strong>Full Test Version (43 questions)</strong> matching the official NWEA MAP Growth structure.
+              </p>
+              <ul class="list-disc list-inside space-y-1 text-slate-700 dark:text-slate-300">
+                <li><strong>Shuffled Choices:</strong> Answer options randomize every time you load the page.</li>
+                <li><strong>Lock &amp; Review:</strong> Click <em>Check Answers</em> to lock an activity, reveal green/red feedback, and study every explanation.</li>
+                <li><strong>Submit Anytime:</strong> Click <em>Submit / View Results</em> even before finishing both activities to see your live RIT estimate, colorful charts, and 8 personalized recommendations.</li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="button" onclick="goToSection('reading')"
+                class="btn-3d btn-3d-teal flex-1 sm:flex-none px-6 py-3 rounded-xl font-black text-sm sm:text-base">
+                Start Activity 1: Reading →
+              </button>
+              <button type="button" onclick="submitAndShowResults()"
+                class="btn-3d btn-3d-gold flex-1 sm:flex-none px-6 py-3 rounded-xl font-black text-sm sm:text-base">
+                View Results Dashboard
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Domain Preview Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-xl p-5 border-l-4 border-jags-teal shadow">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-lg">Activity 1: NWEA MAP Reading</h3>
+            <span class="px-2 py-0.5 text-xs font-bold rounded bg-teal-100 text-teal-900 dark:bg-teal-900/50 dark:text-teal-200">10 or 43 Qs</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+            Covers Key Ideas &amp; Details, Main Idea &amp; Theme, Inference, Vocabulary in Context, Author’s Purpose &amp; Tone, Text Structure, and Argument &amp; Evidence.
+          </p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-xl p-5 border-l-4 border-jags-gold shadow">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-lg">Activity 2: NWEA MAP Language in Use</h3>
+            <span class="px-2 py-0.5 text-xs font-bold rounded bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200">10 or 43 Qs</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+            Covers Grammar &amp; Usage, Mechanics &amp; Punctuation, Sentence Construction, and Writing, Revision &amp; Research.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: ACTIVITY 1 READING ==================== -->
+    <section id="section-reading" class="app-section hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg p-5 sm:p-6 border border-slate-200 dark:border-jags-teal/40">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-700 pb-4">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider text-white bg-jags-teal px-2.5 py-0.5 rounded">Activity 1</span>
+            <h2 class="text-2xl font-black mt-1">NWEA MAP Reading</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Select Practice Version (10 Qs) or Full Test Version (43 Qs).</p>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 self-start">
+            <button type="button" id="reading-mode-practice" onclick="setMode('reading', 'practice')"
+              class="btn-3d btn-3d-teal px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold">
+              Practice (10 Qs)
+            </button>
+            <button type="button" id="reading-mode-test" onclick="setMode('reading', 'test')"
+              class="btn-3d btn-3d-dark px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold opacity-80">
+              Full Test (43 Qs)
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Locked Score Banner -->
+        <div id="reading-score-banner" class="hidden mt-4 p-4 rounded-xl bg-jags-black text-white border-2 border-jags-gold flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-teal-300 font-bold">Activity 1 Locked Results</div>
+            <div id="reading-score-summary" class="text-lg sm:text-xl font-black text-jags-goldBright"></div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-center px-3 py-1 rounded-lg bg-slate-800 border border-jags-teal">
+              <div class="text-[10px] uppercase text-teal-200">Est. RIT</div>
+              <div id="reading-rit-display" class="text-xl font-black text-jags-goldBright">--</div>
+            </div>
+            <div class="text-center px-3 py-1 rounded-lg bg-slate-800 border border-jags-teal">
+              <div class="text-[10px] uppercase text-teal-200">Accuracy</div>
+              <div id="reading-pct-display" class="text-xl font-black text-emerald-400">--%</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="reading-questions-container" class="mt-6 space-y-6"></div>
+
+        <!-- Bottom Action Bar -->
+        <div class="mt-8 pt-5 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSection('intro')"
+            class="btn-3d btn-3d-dark px-5 py-3 rounded-xl font-bold text-sm">
+            ← Previous
+          </button>
+          <button type="button" id="reading-check-btn" onclick="checkActivity('reading')"
+            class="btn-3d btn-3d-emerald px-6 py-3 rounded-xl font-black text-sm">
+            ✓ Check Answers (Lock Activity 1)
+          </button>
+          <button type="button" onclick="goToSection('language')"
+            class="btn-3d btn-3d-gold px-5 py-3 rounded-xl font-black text-sm">
+            Next Activity →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: ACTIVITY 2 LANGUAGE ==================== -->
+    <section id="section-language" class="app-section hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg p-5 sm:p-6 border border-slate-200 dark:border-jags-teal/40">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-700 pb-4">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider text-jags-black bg-jags-gold px-2.5 py-0.5 rounded">Activity 2</span>
+            <h2 class="text-2xl font-black mt-1">NWEA MAP Language in Use</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Select Practice Version (10 Qs) or Full Test Version (43 Qs).</p>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 self-start">
+            <button type="button" id="language-mode-practice" onclick="setMode('language', 'practice')"
+              class="btn-3d btn-3d-teal px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold">
+              Practice (10 Qs)
+            </button>
+            <button type="button" id="language-mode-test" onclick="setMode('language', 'test')"
+              class="btn-3d btn-3d-dark px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold opacity-80">
+              Full Test (43 Qs)
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Locked Score Banner -->
+        <div id="language-score-banner" class="hidden mt-4 p-4 rounded-xl bg-jags-black text-white border-2 border-jags-teal flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-jags-goldBright font-bold">Activity 2 Locked Results</div>
+            <div id="language-score-summary" class="text-lg sm:text-xl font-black text-teal-300"></div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-center px-3 py-1 rounded-lg bg-slate-800 border border-jags-gold">
+              <div class="text-[10px] uppercase text-teal-200">Est. RIT</div>
+              <div id="language-rit-display" class="text-xl font-black text-jags-goldBright">--</div>
+            </div>
+            <div class="text-center px-3 py-1 rounded-lg bg-slate-800 border border-jags-gold">
+              <div class="text-[10px] uppercase text-teal-200">Accuracy</div>
+              <div id="language-pct-display" class="text-xl font-black text-emerald-400">--%</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="language-questions-container" class="mt-6 space-y-6"></div>
+
+        <!-- Bottom Action Bar -->
+        <div class="mt-8 pt-5 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSection('reading')"
+            class="btn-3d btn-3d-dark px-5 py-3 rounded-xl font-bold text-sm">
+            ← Previous
+          </button>
+          <button type="button" id="language-check-btn" onclick="checkActivity('language')"
+            class="btn-3d btn-3d-emerald px-6 py-3 rounded-xl font-black text-sm">
+            ✓ Check Answers (Lock Activity 2)
+          </button>
+          <button type="button" onclick="submitAndShowResults()"
+            class="btn-3d btn-3d-gold px-6 py-3 rounded-xl font-black text-sm">
+            Submit / View Results →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: RESULTS DASHBOARD ==================== -->
+    <section id="section-results" class="app-section hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden border border-slate-200 dark:border-jags-teal/40">
+        <div class="bg-gradient-to-r from-jags-black via-jags-teal to-jags-black text-white p-6 border-b-4 border-jags-gold flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-jags-gold text-jags-black text-xs font-black uppercase tracking-wider mb-1">
+              Official Score Report
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black">Test 2 Performance Dashboard</h2>
+            <p id="results-student-meta" class="text-sm text-teal-100 mt-1">Student: Student • Date: --</p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button type="button" onclick="printResults()"
+              class="btn-3d btn-3d-gold px-4 py-2.5 rounded-xl font-black text-sm">
+              🖨️ Print Results
+            </button>
+            <button type="button" onclick="goToSection('reading')"
+              class="btn-3d btn-3d-dark px-4 py-2.5 rounded-xl font-bold text-sm">
+              ← Back to Activities
+            </button>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-8">
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 print-break-avoid">
+            <div class="rounded-xl p-4 bg-gradient-to-br from-jags-teal to-teal-900 text-white shadow-md border border-jags-gold/50">
+              <div class="text-xs font-extrabold uppercase tracking-wider opacity-90">Overall Accuracy</div>
+              <div id="kpi-overall-pct" class="text-3xl font-black mt-1">0%</div>
+              <div id="kpi-overall-raw" class="text-xs font-bold mt-1 text-jags-goldBright">0 / 0 correct</div>
+            </div>
+            <div class="rounded-xl p-4 bg-gradient-to-br from-jags-gold to-amber-600 text-jags-black shadow-md">
+              <div class="text-xs font-extrabold uppercase tracking-wider opacity-90">Overall Est. RIT</div>
+              <div id="kpi-overall-rit" class="text-3xl font-black mt-1">--</div>
+              <div class="text-xs font-bold mt-1 opacity-90">Scale: 190 – 250</div>
+            </div>
+            <div class="rounded-xl p-4 bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-md">
+              <div class="text-xs font-extrabold uppercase tracking-wider opacity-90">Reading Score</div>
+              <div id="kpi-reading-pct" class="text-3xl font-black mt-1">0%</div>
+              <div id="kpi-reading-rit" class="text-xs font-semibold mt-1 opacity-95">Est. RIT: --</div>
+            </div>
+            <div class="rounded-xl p-4 bg-gradient-to-br from-indigo-500 to-purple-700 text-white shadow-md">
+              <div class="text-xs font-extrabold uppercase tracking-wider opacity-90">Language Score</div>
+              <div id="kpi-language-pct" class="text-3xl font-black mt-1">0%</div>
+              <div id="kpi-language-rit" class="text-xs font-semibold mt-1 opacity-95">Est. RIT: --</div>
+            </div>
+          </div>
+
+          <!-- Overall Feedback -->
+          <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border-l-4 border-jags-teal print-break-avoid">
+            <h3 class="font-extrabold text-lg text-jags-teal dark:text-jags-goldBright mb-1">Overall Coach’s Feedback</h3>
+            <p id="overall-feedback-text" class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+          </div>
+
+          <!-- Charts Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 print-break-avoid">
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
+              <h3 class="font-extrabold text-sm uppercase tracking-wider mb-3 text-slate-700 dark:text-slate-200">
+                Per-Activity Accuracy (%)
+              </h3>
+              <div class="relative h-64">
+                <canvas id="chart-activity-bar"></canvas>
+              </div>
+              <p id="chart-activity-fallback" class="hidden text-xs text-slate-500 mt-2">Chart unavailable offline. See KPI cards above for scores.</p>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
+              <h3 class="font-extrabold text-sm uppercase tracking-wider mb-3 text-slate-700 dark:text-slate-200">
+                Correct / Incorrect / Unanswered
+              </h3>
+              <div class="relative h-64">
+                <canvas id="chart-accuracy-doughnut"></canvas>
+              </div>
+              <p id="chart-doughnut-fallback" class="hidden text-xs text-slate-500 mt-2">Chart unavailable offline.</p>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-4 border border-slate-200 dark:border-slate-700 lg:col-span-2">
+              <h3 class="font-extrabold text-sm uppercase tracking-wider mb-3 text-slate-700 dark:text-slate-200">
+                Strand &amp; Skill Performance Breakdown (%)
+              </h3>
+              <div class="relative h-72">
+                <canvas id="chart-strands-bar"></canvas>
+              </div>
+              <p id="chart-strands-fallback" class="hidden text-xs text-slate-500 mt-2">Chart unavailable offline.</p>
+            </div>
+          </div>
+
+          <!-- 8 Specific Recommendations -->
+          <div class="print-break-avoid">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xl font-black text-jags-teal dark:text-jags-goldBright">
+                8 Specific Study Recommendations
+              </h3>
+              <span class="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded bg-teal-100 text-teal-900 dark:bg-teal-900/50 dark:text-teal-200">
+                Personalized Action Plan
+              </span>
+            </div>
+            <div id="recommendations-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="no-print bg-jags-black text-slate-400 text-xs py-4 border-t border-slate-800 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>© 2026 Mr. Rocha’s English Class • NWEA MAP English Test 2</span>
+      <span class="text-jags-goldBright font-bold">Teal &amp; Gold Edition</span>
+    </div>
+  </footer>
+
+  <!-- Custom Notification Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-jags-black text-white border-2 border-jags-gold shadow-2xl text-sm font-bold max-w-sm"></div>
+
+  <script>
+    // =========================================================================
+    // IMAGE1 MULTI-EXTENSION FALLBACK PROBE
+    // =========================================================================
+    (function setupImage1Fallback() {
+      const img = document.getElementById('intro-image1');
+      const fallback = document.getElementById('intro-image-fallback');
+      const exts = ['Image1.jpg', 'Image1.png', 'Image1.jpeg', 'Image1.webp'];
+      let attempt = 0;
+      img.addEventListener('error', () => {
+        attempt += 1;
+        if (attempt < exts.length) {
+          img.src = exts[attempt];
+        } else {
+          img.classList.add('hidden');
+          fallback.classList.remove('hidden');
+        }
+      });
+    })();
+
+    // =========================================================================
+    // QUESTION BANKS (43 Full Test Reading + 43 Full Test Language in Use)
+    // =========================================================================
+    const READING_PRACTICE = [
+      { id: 'r1', category: 'Main Idea & Theme', difficulty: 214, passage: 'Modern defensive coordinators track route breaks and coverage leverage using high-speed tracking chips inside player shoulder pads. Even when a cornerback prevents a pass from ever being thrown his way, the data captures how tightly he mirrored his assignment.', q: 'What is the main idea of this passage?', options: ['Tracking technology reveals defensive value that traditional stats can miss.', 'Cornerbacks should ignore coverage film and rely only on chips.', 'Shoulder pads have become too heavy for high-speed players.', 'Offenses refuse to throw passes against tracked defenses.'], answer: 0, explanation: 'The passage highlights how tracking data quantifies shut-down coverage even without recorded tackles or interceptions.' },
+      { id: 'r2', category: 'Vocabulary in Context', difficulty: 218, passage: 'After the first bridge blueprint failed wind-tunnel testing, the lead architect delivered a pragmatic revision that cut material weight by twelve percent without sacrificing strength.', q: 'As used in the sentence, "pragmatic" most nearly means:', options: ['Practical and realistic', 'Overly decorative', 'Hurried and careless', 'Costly and experimental'], answer: 0, explanation: 'A revision that solves a real engineering problem efficiently is practical ("pragmatic").' },
+      { id: 'r3', category: 'Inference', difficulty: 220, passage: 'The locker room stayed dead quiet after the final whistle. Trey stared at his taped ankles, folded his jersey neatly into his bag, and waited until the youngest freshman stepped out before turning off the lights.', q: 'What can be inferred about Trey?', options: ['He carries himself with quiet leadership and respect for teammates.', 'He is angry and plans to quit the team tomorrow.', 'He forgot where he parked his car after the game.', 'He blames the freshman for the loss.'], answer: 0, explanation: 'Folding his jersey neatly and waiting for the freshman show poise, maturity, and leadership.' },
+      { id: 'r4', category: 'Key Ideas & Details', difficulty: 216, passage: 'Coastal mangroves act as living seawalls. Their tangled root systems slow incoming storm surges, trap sediment to rebuild eroded shorelines, and shelter juvenile fish populations.', q: 'Which function of mangroves is NOT mentioned in the passage?', options: ['Generating hydroelectric power from waves', 'Slowing down storm surges', 'Trapping sediment along shorelines', 'Sheltering young fish'], answer: 0, explanation: 'The passage mentions storm surges, sediment, and juvenile fish, but never mentions hydroelectric power.' },
+      { id: 'r5', category: 'Author’s Purpose & Tone', difficulty: 224, passage: 'Every driver complains about pothole-riddled streets, yet when voters see a modest repair bond on the ballot, critics suddenly act as if asphalt grows on trees.', q: 'Which phrase best describes the author’s tone?', options: ['Frustrated and ironic', 'Calm and neutral', 'Celebratory and joyful', 'Nostalgic and tender'], answer: 0, explanation: 'The sarcastic line "as if asphalt grows on trees" expresses frustration and irony toward voters who oppose funding repairs.' },
+      { id: 'r6', category: 'Text Structure', difficulty: 222, passage: 'First, solar panels absorb photons to knock electrons loose. Next, an inverter converts direct current into alternating current. Finally, surplus power flows into a home battery for nighttime use.', q: 'How is this passage primarily organized?', options: ['Sequential / chronological steps', 'Compare and contrast', 'Problem and solution', 'Spatial description'], answer: 0, explanation: 'Signal words "First," "Next," and "Finally" establish a step-by-step sequence.' },
+      { id: 'r7', category: 'Argument & Evidence', difficulty: 226, passage: 'Schools that start after 8:30 a.m. consistently report lower tardy rates and higher morning alertness. Because teen circadian rhythms naturally shift later during adolescence, earlier bell times work against basic biology.', q: 'What evidence strengthens the author’s claim for later start times?', options: ['The alignment between later bells and adolescent circadian biology', 'Students prefer staying up late to play video games', 'Teachers like drinking coffee before first period', 'Buses cost more to drive in the dark'], answer: 0, explanation: 'Linking later start times to biological circadian rhythms grounds the claim in scientific reasoning.' },
+      { id: 'r8', category: 'Vocabulary in Context', difficulty: 228, passage: 'The detective noticed an anomalous entry in the shipping log: a cargo crate weighed twice as much at departure as it did upon arrival, with no record of unloading.', q: 'What does "anomalous" mean in this context?', options: ['Unusual or inconsistent with normal patterns', 'Written in neat handwriting', 'Cleared by customs early', 'Lost inside a warehouse'], answer: 0, explanation: 'A crate losing half its weight with no record is irregular and unexpected ("anomalous").' },
+      { id: 'r9', category: 'Main Idea & Theme', difficulty: 230, passage: 'While talent opens the locker room door, consistency keeps your name on the depth chart. Players who treat Tuesday’s walkthrough with the same focus as Friday night’s kickoff rarely fold under pressure.', q: 'Which theme best fits the excerpt?', options: ['Daily discipline matters more than natural talent alone.', 'Practice walkthroughs are unnecessary for gifted athletes.', 'Pressure always ruins a player’s focus.', 'Coaches only care about Friday night games.'], answer: 0, explanation: 'The passage emphasizes that consistent, disciplined preparation drives lasting success.' },
+      { id: 'r10', category: 'Inference', difficulty: 232, passage: 'Devon reread his draft aloud twice. Each time he stumbled over the third paragraph, he crossed out two extra adjectives and split one sprawling sentence into two crisp lines.', q: 'What does Devon’s editing method reveal about his goal as a writer?', options: ['He prioritizes clarity and rhythm over showing off big words.', 'He wants to make his essay longer to hit a page count.', 'He dislikes reading his own writing.', 'He is trying to hide weak research with adjectives.'], answer: 0, explanation: 'Cutting extra adjectives and shortening long sentences improves clarity and smooth flow.' }
+    ];
+
+    const READING_EXTRA = [
+      { id: 'r11', category: 'Key Ideas & Details', difficulty: 212, passage: 'Before GPS satellites orbited Earth, transoceanic pilots relied on celestial navigation and radio beacons, which could drift significantly during severe solar storms.', q: 'What limitation affected early transoceanic navigation?', options: ['Signals and readings could drift during solar storms.', 'Aircraft flew too low to see oceans.', 'Satellites blocked radio waves.', 'Pilots were not allowed to fly at night.'], answer: 0, explanation: 'The text directly notes navigation could drift during severe solar storms.' },
+      { id: 'r12', category: 'Vocabulary in Context', difficulty: 215, passage: 'Despite his opponent’s taunting, the boxer maintained composure throughout all twelve rounds.', q: 'What does "composure" mean?', options: ['Calm self-control under pressure', 'Sudden anger', 'Physical exhaustion', 'Lack of strategy'], answer: 0, explanation: 'Keeping calm despite taunts defines composure.' },
+      { id: 'r13', category: 'Main Idea & Theme', difficulty: 217, passage: 'Urban trees lower summer street temperatures by shading asphalt and releasing water vapor through transpiration, easing demand on city power grids.', q: 'Which summary captures the main point?', options: ['City trees cool streets naturally and help reduce electricity demand.', 'Asphalt absorbs water vapor during winter storms.', 'Power grids should replace parks with solar towers.', 'Trees grow faster in warm cities.'], answer: 0, explanation: 'Shading and transpiration cool cities and reduce energy strain.' },
+      { id: 'r14', category: 'Inference', difficulty: 219, passage: 'Noah handed his younger brother the spare controller and stepped back to watch the screen, grinning whenever his brother nailed a tricky jump.', q: 'How does Noah feel toward his brother?', options: ['Supportive and proud', 'Jealous and impatient', 'Bored and annoyed', 'Disappointed in his skills'], answer: 0, explanation: 'Giving up the controller and grinning at his brother’s success conveys pride and support.' },
+      { id: 'r15', category: 'Author’s Purpose & Tone', difficulty: 221, passage: 'Recycling electronics recovers gold, copper, and rare earth minerals while keeping toxic lead out of local landfills—making e-waste drop-off events a win for both budgets and ecosystems.', q: 'What is the author’s primary purpose?', options: ['To persuade readers of the value of recycling electronics', 'To entertain readers with a story about a landfill', 'To explain how to build a smartphone circuit board', 'To criticize cities for hosting drop-off events'], answer: 0, explanation: 'Framing e-waste recycling as a "win for both budgets and ecosystems" aims to persuade.' },
+      { id: 'r16', category: 'Text Structure', difficulty: 223, passage: 'Unlike traditional steel mills that rely on coal-fired blast furnaces, electric arc furnaces recycle scrap steel using electricity, sharply cutting carbon emissions.', q: 'Which text structure is used here?', options: ['Compare and contrast', 'Chronological order', 'Cause and effect only', 'Chronological biography'], answer: 0, explanation: '"Unlike" directly compares electric arc furnaces with traditional blast furnaces.' },
+      { id: 'r17', category: 'Argument & Evidence', difficulty: 225, passage: 'Critics claimed bike lanes would hurt downtown shops, yet sales-tax receipts rose 14% along the three blocks where protected lanes were installed.', q: 'How does the author counter the critics’ claim?', options: ['By citing measurable sales-tax growth after installation', 'By insulting drivers who dislike bicycles', 'By arguing that shops do not need customers', 'By ignoring downtown traffic entirely'], answer: 0, explanation: 'A 14% rise in sales-tax receipts provides direct quantitative counter-evidence.' },
+      { id: 'r18', category: 'Vocabulary in Context', difficulty: 227, passage: 'To avoid equivocal rules in the championship handbook, officials wrote clear examples for every penalty.', q: 'What does "equivocal" mean?', options: ['Unclear or open to multiple interpretations', 'Short and easy to memorize', 'Unfair to visiting teams', 'Strictly enforced'], answer: 0, explanation: 'Adding clear examples removes ambiguity ("equivocal" wording).' },
+      { id: 'r19', category: 'Key Ideas & Details', difficulty: 229, passage: 'Lithium-sulfur batteries offer higher theoretical energy density than lithium-ion cells, though engineers are still solving ways to prevent sulfur from degrading too quickly.', q: 'What challenge remains with lithium-sulfur batteries?', options: ['Preventing sulfur materials from degrading too fast', 'Finding enough electricity to charge them', 'Making them heavier than lead batteries', 'Eliminating oxygen from the air'], answer: 0, explanation: 'The passage notes engineers are working to stop sulfur degradation.' },
+      { id: 'r20', category: 'Inference', difficulty: 230, passage: 'When the siren wailed outside, Mrs. Lopez didn’t panic. She calmly pointed to the interior stairwell and kept counting heads until every student stood safe below ground.', q: 'What does this show about Mrs. Lopez?', options: ['She stays composed and prepared during emergencies.', 'She didn’t hear the warning siren.', 'She prefers students to leave the building alone.', 'She gets easily confused in loud hallways.'], answer: 0, explanation: 'Her calm, methodical head count shows readiness and composure.' },
+      { id: 'r21', category: 'Main Idea & Theme', difficulty: 231, passage: 'Even groundbreaking apps rarely succeed on version 1.0. Developers rely on honest user feedback and iterative updates to turn rough concepts into reliable tools.', q: 'What is the central idea?', options: ['Improvement through feedback and iteration drives software success.', 'First drafts of apps are always flawless.', 'Users should stop reporting software bugs.', 'Only large corporations can build reliable tools.'], answer: 0, explanation: 'Iterative updates powered by feedback refine rough ideas into strong products.' },
+      { id: 'r22', category: 'Author’s Purpose & Tone', difficulty: 232, passage: 'The harbor gleamed like hammered bronze beneath the rising sun, and a dozen fishing boats slipped quietly past the breakwater toward open water.', q: 'What mood does the imagery create?', options: ['Peaceful and scenic', 'Chaotic and frightening', 'Cold and hostile', 'Sarcastic and tense'], answer: 0, explanation: 'Golden light and quiet boats create a calm, vivid mood.' },
+      { id: 'r23', category: 'Text Structure', difficulty: 233, passage: 'Because severe droughts lowered reservoir levels across the basin, three neighboring cities partnered to install gray-water recycling systems in municipal parks.', q: 'Which structure organizes this sentence?', options: ['Cause and effect / problem and solution', 'Compare and contrast', 'Alphabetical list', 'Narrative flashback'], answer: 0, explanation: 'Droughts (problem/cause) led cities to install recycling systems (solution/effect).' },
+      { id: 'r24', category: 'Argument & Evidence', difficulty: 234, passage: 'A single viral headline cannot replace a peer-reviewed study; reliable conclusions depend on repeatable experiments and transparent methods.', q: 'What principle does the author defend?', options: ['Evidence should be verifiable and repeatable rather than sensational.', 'Viral headlines are more accurate than scientific journals.', 'Experiments never need to be repeated.', 'Authors should keep methods secret.'], answer: 0, explanation: 'Repeatable, transparent research outperforms viral claims.' },
+      { id: 'r25', category: 'Vocabulary in Context', difficulty: 235, passage: 'The historian corroborated the captain’s journal by matching its dates against official port ledgers.', q: 'What does "corroborated" mean?', options: ['Verified with supporting evidence', 'Deleted from the archive', 'Translated into poetry', 'Disputed without proof'], answer: 0, explanation: 'Matching independent records confirms ("corroborates") a claim.' },
+      { id: 'r26', category: 'Key Ideas & Details', difficulty: 236, passage: 'Deep-sea vents release superheated, mineral-rich water that supports ecosystems running on chemosynthesis rather than sunlight.', q: 'How do ecosystems near deep-sea vents get energy?', options: ['Through chemosynthesis powered by vent minerals', 'By absorbing moonlight through clear water', 'From floating kelp forests above', 'From underwater wind currents'], answer: 0, explanation: 'The passage explicitly states chemosynthesis powers those ecosystems.' },
+      { id: 'r27', category: 'Inference', difficulty: 237, passage: '“We’re down by ten with four minutes left,” Coach said evenly. Nobody dropped their head; instead, every player pulled their chinstrap tighter.', q: 'What does tightening their chinstraps symbolize?', options: ['Determination to keep fighting until the end', 'Acceptance that the game is already lost', 'Worry that their helmets are broken', 'Confusion about the score'], answer: 0, explanation: 'Physical readiness despite a deficit signals grit and resilience.' },
+      { id: 'r28', category: 'Main Idea & Theme', difficulty: 238, passage: 'Digital archives preserve fragile newspapers and letters from decaying while allowing students worldwide to search primary sources in seconds.', q: 'What dual benefit do digital archives provide?', options: ['Preservation of originals and wider global access', 'Higher printing costs and slower research', 'Replacing libraries with social media feeds', 'Limiting documents to local scholars'], answer: 0, explanation: 'Both preservation and easy global access are highlighted.' },
+      { id: 'r29', category: 'Author’s Purpose & Tone', difficulty: 239, passage: 'The city promised the new stadium would pay for itself within five years; eight years later, taxpayers are still waiting for the math to add up.', q: 'Which tone best describes the sentence?', options: ['Skeptical and critical', 'Enthusiastic and hopeful', 'Indifferent and detached', 'Mournful and nostalgic'], answer: 0, explanation: 'Highlighting the broken timeline expresses sharp skepticism.' },
+      { id: 'r30', category: 'Text Structure', difficulty: 240, passage: 'On the upper deck, engineers monitored propulsion gauges; below them, technicians checked hydraulic valves; and in the stern, divers prepared the tow cable.', q: 'Which organizational pattern is used?', options: ['Spatial order', 'Cause and effect', 'Problem and solution', 'Question and answer'], answer: 0, explanation: 'Moving from "upper deck" to "below them" to "stern" follows physical space.' },
+      { id: 'r31', category: 'Argument & Evidence', difficulty: 241, passage: 'Students who handwrite brief summaries retain lecture material better than peers who transcribe slides word-for-word, because summarizing forces active mental processing.', q: 'Why does handwriting summaries improve retention?', options: ['It requires active processing instead of passive copying.', 'Pens make ink darker than laptop screens.', 'Slides never contain accurate facts.', 'Typing prevents students from hearing lectures.'], answer: 0, explanation: 'Active synthesis deepens memory compared to verbatim copying.' },
+      { id: 'r32', category: 'Vocabulary in Context', difficulty: 242, passage: 'Critics praised the director’s nuanced portrayal, which showed both the hero’s courage and his flaws.', q: 'What does "nuanced" mean?', options: ['Showing subtle complexity and balance', 'One-sided and predictable', 'Loud and chaotic', 'Incomplete and rushed'], answer: 0, explanation: 'Displaying both strengths and flaws shows subtle depth ("nuance").' },
+      { id: 'r33', category: 'Key Ideas & Details', difficulty: 243, passage: 'Autonomous warehouse robots follow QR-code grids on the floor to haul shelves directly to human packers, reducing daily walking distances by miles.', q: 'How do these robots help human warehouse workers?', options: ['By bringing shelves to workers so they walk far less', 'By eliminating the need to label packages', 'By turning off warehouse lighting at night', 'By shipping boxes directly to customers’ roofs'], answer: 0, explanation: 'Robots haul shelves to packers, cutting down walking distances.' },
+      { id: 'r34', category: 'Inference', difficulty: 244, passage: 'Elena folded the acceptance letter once, smiled at the gold seal, and immediately dialed her grandmother before telling anyone else.', q: 'What can be inferred about Elena’s relationship with her grandmother?', options: ['Her grandmother is deeply important to her.', 'Her grandmother lives in another country without phones.', 'Elena is afraid her grandmother will disapprove.', 'Elena forgot her parents’ phone number.'], answer: 0, explanation: 'Calling her grandmother first reveals a close, valued bond.' },
+      { id: 'r35', category: 'Main Idea & Theme', difficulty: 245, passage: 'Great coaches rarely shout the loudest; they adjust the game plan when the opponent shows an unexpected look.', q: 'What quality does the passage value most in coaching?', options: ['Adaptability and strategic composure', 'Yelling louder than the crowd', 'Sticking rigidly to one play all game', 'Ignoring the opponent’s strengths'], answer: 0, explanation: 'Adjusting calmly to unexpected looks defines adaptability.' },
+      { id: 'r36', category: 'Author’s Purpose & Tone', difficulty: 246, passage: 'Every small habit—reading ten pages, reviewing one flashcard deck, asking one honest question—compounds into extraordinary readiness over a school year.', q: 'What is the author’s goal?', options: ['To motivate readers to build consistent daily habits', 'To warn students against studying too much', 'To list every textbook required for high school', 'To compare paper flashcards with digital apps'], answer: 0, explanation: 'Highlighting how small actions compound aims to inspire steady effort.' },
+      { id: 'r37', category: 'Text Structure', difficulty: 247, passage: 'Although wind power produces zero carbon emissions during operation, it depends on weather conditions. Pairing turbines with grid-scale batteries solves this intermittency.', q: 'How is this passage structured?', options: ['Problem and solution', 'Pure chronological timeline', 'Spatial map', 'Fictional dialogue'], answer: 0, explanation: 'Intermittency (problem) is paired with battery storage (solution).' },
+      { id: 'r38', category: 'Argument & Evidence', difficulty: 248, passage: 'If a product review sounds too perfect and uses vague praise without a single specific detail, readers should treat it with healthy skepticism.', q: 'What signals an untrustworthy review according to the author?', options: ['Overly glowing claims lacking specific details', 'Mentioning both pros and minor cons', 'Including measurements and photos', 'Posting after owning the item for months'], answer: 0, explanation: 'Vague, extreme praise without concrete detail is a red flag.' },
+      { id: 'r39', category: 'Vocabulary in Context', difficulty: 249, passage: 'The mayor’s plan was only a palliative fix; it patched potholes temporarily without upgrading the crumbling drainage underneath.', q: 'What does "palliative" suggest?', options: ['Temporary relief that ignores the root cause', 'A permanent engineering triumph', 'A law requiring new tolls', 'An illegal budget cut'], answer: 0, explanation: 'Patching surface holes without fixing drainage is only temporary relief.' },
+      { id: 'r40', category: 'Key Ideas & Details', difficulty: 249, passage: 'Geothermal plants tap steady heat deep underground, allowing them to generate baseload electricity twenty-four hours a day regardless of clouds or wind.', q: 'Why is geothermal energy reliable for baseload power?', options: ['Underground heat stays constant day and night.', 'It relies on bright afternoon sunshine.', 'It only runs during winter blizzards.', 'It requires tidal waves along coastlines.'], answer: 0, explanation: 'Steady underground heat runs continuously regardless of weather.' },
+      { id: 'r41', category: 'Inference', difficulty: 250, passage: 'The blank canvas sat untouched for a week. On Friday evening, Marcus squeezed teal and gold onto his palette and made the first bold stroke without overthinking.', q: 'What changed for Marcus on Friday evening?', options: ['He overcame hesitation and embraced action.', 'He decided to stop painting forever.', 'He ran out of white paint.', 'He bought a smaller brush.'], answer: 0, explanation: 'Making a bold stroke without overthinking signals moving past perfectionism.' },
+      { id: 'r42', category: 'Main Idea & Theme', difficulty: 250, passage: 'Technology accelerates human capability, yet critical thinking decides whether that speed leads toward insight or distraction.', q: 'Which statement best captures the theme?', options: ['Smart judgment matters just as much as powerful tools.', 'Technology always prevents critical thinking.', 'Speed is the only measure of success.', 'Humans should stop inventing new tools.'], answer: 0, explanation: 'The tool provides speed; human judgment determines its direction.' },
+      { id: 'r43', category: 'Author’s Purpose & Tone', difficulty: 250, passage: 'Stand on the edge of the canyon at dawn and watch the shadows retreat inch by inch; few sights remind us so clearly how brief our worries really are.', q: 'What tone conveys the author’s message?', options: ['Reflective and awe-inspired', 'Angry and sarcastic', 'Clinical and detached', 'Anxious and rushed'], answer: 0, explanation: 'Linking sunrise scenery to perspective on life creates a reflective, awe-inspired tone.' }
+    ];
+
+    const LANGUAGE_PRACTICE = [
+      { id: 'l1', category: 'Grammar & Usage', difficulty: 214, q: 'Choose the sentence with correct subject-verb agreement.', options: ['Neither the quarterback nor the receivers were rattled by the blitz.', 'Neither the quarterback nor the receivers was rattled by the blitz.', 'Each of the players have a signed playbook.', 'The box scores on the screen shows a tie game.'], answer: 0, explanation: 'With "neither...nor," the verb agrees with the closer subject ("receivers," plural → "were").' },
+      { id: 'l2', category: 'Mechanics & Punctuation', difficulty: 218, q: 'Which sentence uses a semicolon correctly?', options: ['The Jaguars defense forced two turnovers; the offense turned both into touchdowns.', 'The Jaguars defense forced; two turnovers in the fourth quarter.', 'Because the defense forced turnovers; the offense scored quickly.', 'We packed water, cleats; and towels for the road trip.'], answer: 0, explanation: 'A semicolon joins two closely related complete independent clauses.' },
+      { id: 'l3', category: 'Sentence Construction', difficulty: 220, q: 'Select the sentence that eliminates the dangling modifier.', options: ['Sprinting across the turf, Trevor fired a crisp pass to the sideline.', 'Sprinting across the turf, the pass was fired cleanly by Trevor.', 'Sprinting across the turf, the crowd roared as Trevor threw.', 'While sprinting across the turf, the football zipped out of Trevor’s hand.'], answer: 0, explanation: '"Trevor" must immediately follow the modifier because he is the one sprinting.' },
+      { id: 'l4', category: 'Writing, Revision & Research', difficulty: 222, q: 'Which transition best connects these sentences? "Electric buses emit zero tailpipe smoke. ______, cities must still recycle their worn-out batteries responsibly."', options: ['However', 'Therefore', 'Similarly', 'For example'], answer: 0, explanation: 'The second sentence introduces a contrast, making "However" the best choice.' },
+      { id: 'l5', category: 'Grammar & Usage', difficulty: 224, q: 'Choose the sentence with correct parallel structure.', options: ['Strong writers brainstorm clearly, draft boldly, and revise ruthlessly.', 'Strong writers brainstorm clearly, draft boldly, and ruthless revision happens.', 'Strong writers are good at brainstorming, bold drafts, and to revise.', 'Strong writers brainstorm clearly, drafting boldly, and revise ruthlessly.'], answer: 0, explanation: 'All three verbs maintain the same parallel form.' },
+      { id: 'l6', category: 'Mechanics & Punctuation', difficulty: 226, q: 'Which sentence correctly punctuates a nonessential clause?', options: ['My coach, who played college ball in Florida, demands crisp footwork.', 'My coach who played college ball in Florida, demands crisp footwork.', 'My coach, who played college ball in Florida demands crisp footwork.', 'My coach who, played college ball in Florida, demands crisp footwork.'], answer: 0, explanation: 'Nonessential clauses require matching commas before and after.' },
+      { id: 'l7', category: 'Sentence Construction', difficulty: 228, q: 'Which revision is the most concise and active?', options: ['The technician quickly replaced the faulty router.', 'Due to the fact that the router was faulty, it got replaced quickly by the technician.', 'In a quick manner, the faulty router was replaced by the technician.', 'The technician, working on the router that was faulty, replaced it quickly.'], answer: 0, explanation: 'Active voice and concise phrasing remove unnecessary filler words.' },
+      { id: 'l8', category: 'Writing, Revision & Research', difficulty: 230, q: 'Which evidence BEST supports the claim that coding clubs boost career readiness?', options: ['A 2025 district survey found 74% of club alumni entered STEM majors or tech internships.', 'Coding clubs meet on Thursdays and sometimes order pizza.', 'Many students enjoy using colorful keyboards during club meetings.', 'My friend joined the club and thinks coding looks cool.'], answer: 0, explanation: 'Specific quantitative survey data is much stronger than personal opinion.' },
+      { id: 'l9', category: 'Grammar & Usage', difficulty: 232, q: 'Select the sentence using "its" and "it’s" correctly.', options: ['It’s impressive how fast the rover recalibrated its sensors.', 'Its impressive how fast the rover recalibrated it’s sensors.', 'It’s impressive how fast the rover recalibrated it’s sensors.', 'Its impressive how fast the rover recalibrated its sensors.'], answer: 0, explanation: '"It’s" = "it is"; "its" is possessive.' },
+      { id: 'l10', category: 'Mechanics & Punctuation', difficulty: 234, q: 'Which sentence uses a colon correctly?', options: ['One habit separates pros from amateurs: preparation.', 'One habit separates: pros from amateurs preparation.', 'We need to pack: cleats, tape, and water.', 'The team stayed focused because: kickoff was five minutes away.'], answer: 0, explanation: 'A colon must follow a complete independent clause.' }
+    ];
+
+    const LANGUAGE_EXTRA = [
+      { id: 'l11', category: 'Grammar & Usage', difficulty: 210, q: 'Choose the correct pronoun: "Between you and ______, that fourth-down stop won the game."', options: ['me', 'I', 'myself', 'we'], answer: 0, explanation: 'Prepositions like "between" take object pronouns ("me").' },
+      { id: 'l12', category: 'Mechanics & Punctuation', difficulty: 212, q: 'Which word is spelled correctly?', options: ['definitely', 'definately', 'definetly', 'definitly'], answer: 0, explanation: '"Definitely" comes from "finite."' },
+      { id: 'l13', category: 'Sentence Construction', difficulty: 214, q: 'Which option is a sentence fragment?', options: ['Although the storm delayed kickoff for forty minutes.', 'The storm delayed kickoff for forty minutes.', 'Although the storm delayed kickoff, fans stayed loud.', 'Kickoff was delayed by the storm.'], answer: 0, explanation: '"Although" creates a dependent clause that cannot stand alone.' },
+      { id: 'l14', category: 'Writing, Revision & Research', difficulty: 216, q: 'Choose the best concluding transition: "______, steady practice turns pressure into confidence."', options: ['Ultimately', 'Meanwhile', 'By contrast', 'For instance'], answer: 0, explanation: '"Ultimately" introduces a final takeaway.' },
+      { id: 'l15', category: 'Grammar & Usage', difficulty: 217, q: 'Which verb completes the sentence? "Every one of the Chromebooks ______ charged overnight."', options: ['was', 'were', 'are', 'have been'], answer: 0, explanation: '"Every one" is singular → "was."' },
+      { id: 'l16', category: 'Mechanics & Punctuation', difficulty: 219, q: 'Which sentence uses a plural possessive apostrophe correctly?', options: ['The players’ jerseys dried before morning walkthrough.', 'The player’s jerseys dried before morning walkthrough.', 'The players jersey’s dried before morning walkthrough.', 'The players jerseys’ dried before morning walkthrough.'], answer: 0, explanation: 'Plural nouns ending in s place the apostrophe after the s.' },
+      { id: 'l17', category: 'Sentence Construction', difficulty: 221, q: 'Which fixes the comma splice? "The buzzer sounded, the team celebrated."', options: ['The buzzer sounded, and the team celebrated.', 'The buzzer sounded the team celebrated.', 'The buzzer sounded; and the team celebrated.', 'When the buzzer sounded, and the team celebrated.'], answer: 0, explanation: 'Comma + coordinating conjunction ("and") fixes a comma splice.' },
+      { id: 'l18', category: 'Writing, Revision & Research', difficulty: 223, q: 'Which tone best suits an academic research essay?', options: ['Objective and precise', 'Sarcastic and slang-heavy', 'Angry and exaggerated', 'Casual and joking'], answer: 0, explanation: 'Formal writing maintains an objective, precise tone.' },
+      { id: 'l19', category: 'Grammar & Usage', difficulty: 225, q: 'Choose the correct usage of "affect" / "effect":', options: ['Consistent sleep can positively affect your test score.', 'Consistent sleep can positively effect your test score.', 'The affect of practice was immediate.', 'Drills have a strong affect on speed.'], answer: 0, explanation: '"Affect" is a verb; "effect" is a noun.' },
+      { id: 'l20', category: 'Mechanics & Punctuation', difficulty: 226, q: 'Which sentence capitalizes titles properly?', options: ['We invited Principal Rivera and Coach Brooks to the assembly.', 'We invited principal Rivera and coach Brooks to the assembly.', 'We invited the Principal and the Coach to speak.', 'We invited Principal rivera and Coach brooks.'], answer: 0, explanation: 'Capitalize titles only directly before a name.' },
+      { id: 'l21', category: 'Sentence Construction', difficulty: 227, q: 'Which sentence is written in active voice?', options: ['The safety intercepted the pass near midfield.', 'The pass was intercepted near midfield by the safety.', 'Near midfield, a pass had been intercepted.', 'By the safety, the pass was intercepted.'], answer: 0, explanation: 'Subject performs the action in active voice.' },
+      { id: 'l22', category: 'Writing, Revision & Research', difficulty: 228, q: 'Which sentence is IRRELEVANT to a paragraph about effective note-taking?', options: ['The school gym was repainted last summer.', 'Cornell notes help students review main ideas quickly.', 'Abbreviating common terms keeps notes concise.', 'Highlighting key vocabulary aids exam recall.'], answer: 0, explanation: 'Gym painting is unrelated to note-taking.' },
+      { id: 'l23', category: 'Grammar & Usage', difficulty: 229, q: 'Select the correct word: "The squad stored ______ gear inside the locker room."', options: ['its', 'there', 'they’re', 'their’s'], answer: 0, explanation: 'Singular collective noun "squad" acting as one unit takes "its."' },
+      { id: 'l24', category: 'Mechanics & Punctuation', difficulty: 230, q: 'Which sentence punctuates dialogue correctly?', options: ['“Trust your preparation,” Coach said.', '“Trust your preparation”, Coach said.', '“Trust your preparation.” Coach said.', 'Trust your preparation, “Coach said.”'], answer: 0, explanation: 'Commas go inside quotation marks before dialogue tags.' },
+      { id: 'l25', category: 'Sentence Construction', difficulty: 231, q: 'Which best combines: "The drone lost GPS. It landed safely."', options: ['When the drone lost GPS, it landed safely.', 'The drone lost GPS, it landed safely.', 'Losing GPS, safely the drone landed by itself.', 'The drone lost GPS and, landing safely.'], answer: 0, explanation: 'A subordinating conjunction ("When") connects cause and result smoothly.' },
+      { id: 'l26', category: 'Writing, Revision & Research', difficulty: 232, q: 'Choose the most precise verb to replace "ran" in "The wide receiver ran past the defender."', options: ['bolted', 'went', 'got', 'moved'], answer: 0, explanation: '"Bolted" conveys explosive speed.' },
+      { id: 'l27', category: 'Grammar & Usage', difficulty: 233, q: 'Which sentence avoids a double negative?', options: ['Hardly anyone predicted the upset victory.', 'Hardly nobody predicted the upset victory.', 'Nobody didn’t predict the upset victory.', 'There wasn’t no way to lose.'], answer: 0, explanation: '"Hardly anyone" avoids pairing two negatives.' },
+      { id: 'l28', category: 'Mechanics & Punctuation', difficulty: 234, q: 'Which sentence uses a hyphen correctly?', options: ['The lab tested a high-resolution satellite camera.', 'The lab tested a high resolution-satellite camera.', 'The camera is high-resolution and compact.', 'The lab quickly-tested the camera.'], answer: 0, explanation: 'Hyphenate compound modifiers appearing before a noun.' },
+      { id: 'l29', category: 'Sentence Construction', difficulty: 235, q: 'Which fixes the misplaced modifier?', options: ['Wearing reflective tape, the cyclist crossed the bridge safely.', 'The bridge was crossed safely by the cyclist wearing reflective tape.', 'Crossing the bridge, reflective tape helped the cyclist.', 'The cyclist safely crossed in reflective tape the bridge.'], answer: 0, explanation: 'Place the modifier directly next to "the cyclist."' },
+      { id: 'l30', category: 'Writing, Revision & Research', difficulty: 236, q: 'Why include a counterclaim in an argumentative essay?', options: ['To address opposing viewpoints and strengthen credibility', 'To contradict your own thesis statement', 'To avoid using research evidence', 'To make the essay confusing'], answer: 0, explanation: 'Refuting a counterclaim builds trust and rigor.' },
+      { id: 'l31', category: 'Grammar & Usage', difficulty: 237, q: 'Choose the subjunctive form: "If I ______ captain, I would start practice with film review."', options: ['were', 'was', 'am', 'be'], answer: 0, explanation: 'Hypothetical wishes/conditions use "were."' },
+      { id: 'l32', category: 'Mechanics & Punctuation', difficulty: 238, q: 'Which correctly punctuates an introductory phrase?', options: ['After a long bus ride, the team stepped onto the field.', 'After a long bus ride the team stepped onto the field.', 'After a long, bus ride the team stepped onto the field.', 'After, a long bus ride the team stepped onto the field.'], answer: 0, explanation: 'Use a comma after a long introductory phrase.' },
+      { id: 'l33', category: 'Sentence Construction', difficulty: 239, q: 'Which uses correlative conjunctions correctly?', options: ['Not only did he ace the exam, but he also tutored two friends.', 'Not only did he ace the exam, and he tutored two friends.', 'Either he studies daily, nor he falls behind.', 'Both the defense as well as the offense executed.'], answer: 0, explanation: '"Not only... but also" is the proper pair.' },
+      { id: 'l34', category: 'Writing, Revision & Research', difficulty: 240, q: 'Which source is MOST credible for a science report?', options: ['A peer-reviewed journal article from NASA', 'An anonymous online forum comment', 'A blog post with no citations', 'A social media rumor'], answer: 0, explanation: 'Peer-reviewed institutional sources provide verified accuracy.' },
+      { id: 'l35', category: 'Grammar & Usage', difficulty: 241, q: 'Which sentence keeps verb tense consistent?', options: ['When the whistle blew, the linemen fired off the ball.', 'When the whistle blew, the linemen fire off the ball.', 'When the whistle blows, the linemen fired off the ball.', 'When the whistle blew, the linemen will fire off the ball.'], answer: 0, explanation: 'Both verbs stay consistently in the past tense.' },
+      { id: 'l36', category: 'Mechanics & Punctuation', difficulty: 242, q: 'Which correctly formats a short story title?', options: ['We analyzed “The Gift of the Magi” in class.', 'We analyzed The Gift of the Magi in class.', 'We read the novel “The Great Gatsby” in class.', 'We watched the film “Coach Carter” in class.'], answer: 0, explanation: 'Short stories take quotation marks; novels/films are italicized.' },
+      { id: 'l37', category: 'Sentence Construction', difficulty: 243, q: 'Which sentence eliminates redundancy?', options: ['Let’s merge the two outlines into one.', 'Let’s merge the two outlines together into one.', 'Let’s repeat the exact same drill again.', 'The final result at the end was clear.'], answer: 0, explanation: '"Merge" already means combine together.' },
+      { id: 'l38', category: 'Writing, Revision & Research', difficulty: 244, q: 'Which is the strongest thesis statement?', options: ['High schools should offer financial literacy because it equips graduates to budget, avoid debt, and invest early.', 'Financial literacy is an interesting topic.', 'In this essay I will talk about money.', 'Saving money is good for people.'], answer: 0, explanation: 'A strong thesis states a clear claim and previews supporting points.' },
+      { id: 'l39', category: 'Grammar & Usage', difficulty: 245, q: 'Choose the correct word: "This stadium holds ______ fans than the old venue."', options: ['fewer', 'less', 'lesser', 'few'], answer: 0, explanation: '"Fewer" is used for countable nouns like "fans."' },
+      { id: 'l40', category: 'Mechanics & Punctuation', difficulty: 246, q: 'Which uses an em dash effectively?', options: ['One rule drives every play—effort.', 'One rule drives every play,—effort.', 'One rule—drives every play—effort.', 'One rule drives—every play effort.'], answer: 0, explanation: 'An em dash adds clean emphasis to a concluding word.' },
+      { id: 'l41', category: 'Sentence Construction', difficulty: 247, q: 'Which uses the correct comparative form?', options: ['Of the two sprinters, Jaylen is the faster finisher.', 'Of the two sprinters, Jaylen is the fastest finisher.', 'Jaylen is more faster than his teammate.', 'Jaylen runs fastly than his teammate.'], answer: 0, explanation: 'Use comparative ("faster") when comparing two items.' },
+      { id: 'l42', category: 'Writing, Revision & Research', difficulty: 248, q: 'Which smoothly integrates a quotation?', options: ['As the coach reminded us, “Do your job on every snap.”', '“Do your job on every snap.” That is a quote.', 'The coach says a quote. “Do your job on every snap.”', 'Quote: “Do your job on every snap.”'], answer: 0, explanation: 'A signal phrase embeds the quote naturally.' },
+      { id: 'l43', category: 'Grammar & Usage', difficulty: 249, q: 'Choose the right pronoun: "The student ______ built the robot won first place."', options: ['who', 'whom', 'which', 'whose'], answer: 0, explanation: '"Who" acts as the subject performing "built."' }
+    ];
+
+    const QUESTION_BANKS = {
+      reading: { practice: READING_PRACTICE, test: [...READING_PRACTICE, ...READING_EXTRA] },
+      language: { practice: LANGUAGE_PRACTICE, test: [...LANGUAGE_PRACTICE, ...LANGUAGE_EXTRA] }
+    };
+
+    // =========================================================================
+    // STATE & HELPERS
+    // =========================================================================
+    const state = {
+      mode: { reading: 'practice', language: 'practice' },
+      locked: { reading: false, language: false },
+      answers: { reading: {}, language: {} },
+      shuffled: { reading: {}, language: {} },
+      charts: { activity: null, doughnut: null, strands: null }
+    };
+
+    function shuffleOptions(options) {
+      const mapped = options.map((text, idx) => ({ text, origIndex: idx }));
+      for (let i = mapped.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [mapped[i], mapped[j]] = [mapped[j], mapped[i]];
+      }
+      return mapped;
+    }
+
+    function ensureShuffled(activity) {
+      const list = QUESTION_BANKS[activity][state.mode[activity]];
+      list.forEach(item => {
+        if (!state.shuffled[activity][item.id]) {
+          state.shuffled[activity][item.id] = shuffleOptions(item.options);
+        }
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    // Theme toggle
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      localStorage.setItem('mr_rocha_jags_theme', isDark ? 'dark' : 'light');
+      if (!document.getElementById('section-results').classList.contains('hidden')) {
+        renderResultsDashboard();
+      }
+    }
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      applyTheme(!document.documentElement.classList.contains('dark'));
+    });
+
+    // Navigation with smooth scroll to top
+    function goToSection(name) {
+      document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`section-${name}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === name;
+        btn.className = active
+          ? 'nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition bg-jags-teal text-white border border-jags-gold'
+          : 'nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition text-slate-300 hover:bg-slate-800';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setMode(activity, newMode) {
+      if (state.locked[activity]) {
+        showToast('This activity is locked after checking answers.');
+        return;
+      }
+      state.mode[activity] = newMode;
+      const pBtn = document.getElementById(`${activity}-mode-practice`);
+      const tBtn = document.getElementById(`${activity}-mode-test`);
+      pBtn.className = newMode === 'practice'
+        ? 'btn-3d btn-3d-teal px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold'
+        : 'btn-3d btn-3d-dark px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold opacity-80';
+      tBtn.className = newMode === 'test'
+        ? 'btn-3d btn-3d-teal px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold'
+        : 'btn-3d btn-3d-dark px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold opacity-80';
+
+      renderActivity(activity);
+      updateProgressBar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderActivity(activity) {
+      ensureShuffled(activity);
+      const container = document.getElementById(`${activity}-questions-container`);
+      const list = QUESTION_BANKS[activity][state.mode[activity]];
+      const isLocked = state.locked[activity];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      container.innerHTML = list.map((item, idx) => {
+        const chosen = state.answers[activity][item.id];
+        const opts = state.shuffled[activity][item.id];
+        const isCorrect = isLocked && chosen === item.answer;
+        const isWrong = isLocked && chosen !== undefined && chosen !== item.answer;
+
+        const passageHtml = item.passage
+          ? `<div class="mb-3 p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 border-l-4 border-jags-teal text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-200">${item.passage}</div>`
+          : '';
+
+        const optionsHtml = opts.map((opt, optIdx) => {
+          let cls = 'option-card shiny-jags-border w-full text-left p-3.5 rounded-xl flex items-start gap-3 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium text-sm sm:text-base cursor-pointer';
+          if (isLocked) {
+            cls += ' locked cursor-not-allowed opacity-95';
+            if (opt.origIndex === item.answer) cls += ' option-correct';
+            else if (opt.origIndex === chosen && chosen !== item.answer) cls += ' option-incorrect';
+          } else if (chosen === opt.origIndex) {
+            cls += ' option-selected';
+          }
+          return `
+            <button type="button" ${isLocked ? 'disabled' : ''} onclick="selectAnswer('${activity}', '${item.id}', ${opt.origIndex})" class="${cls}">
+              <span class="w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-xs font-black bg-jags-black text-jags-goldBright border border-jags-gold">
+                ${letters[optIdx]}
+              </span>
+              <span class="flex-1 pt-0.5">${opt.text}</span>
+            </button>
+          `;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (isLocked) {
+          const badge = isCorrect
+            ? '<span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-black">✓ CORRECT</span>'
+            : isWrong
+              ? '<span class="px-2 py-0.5 rounded bg-red-600 text-white text-xs font-black">✗ INCORRECT</span>'
+              : '<span class="px-2 py-0.5 rounded bg-amber-600 text-white text-xs font-black">UNANSWERED</span>';
+          feedbackHtml = `
+            <div class="mt-3 p-3.5 rounded-xl text-sm border ${isCorrect ? 'bg-emerald-50 border-emerald-400 text-emerald-950 dark:bg-emerald-950/50 dark:text-emerald-200' : 'bg-red-50 border-red-400 text-red-950 dark:bg-red-950/50 dark:text-red-200'}">
+              <div class="flex items-center gap-2 font-bold mb-1">${badge}<span>Explanation</span></div>
+              <p>${item.explanation}</p>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-md bg-jags-black text-jags-goldBright">
+                Question ${idx + 1} of ${list.length}
+              </span>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-900 dark:bg-teal-900/50 dark:text-teal-200">${item.category}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200">RIT ~${item.difficulty}</span>
+              </div>
+            </div>
+            ${passageHtml}
+            <p class="font-bold text-base sm:text-lg mb-3 text-slate-900 dark:text-white">${item.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${optionsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectAnswer(activity, qId, origIndex) {
+      if (state.locked[activity]) return;
+      state.answers[activity][qId] = origIndex;
+      renderActivity(activity);
+      updateProgressBar();
+    }
+
+    function computeStats(activity) {
+      const list = QUESTION_BANKS[activity][state.mode[activity]];
+      let correct = 0, wrong = 0, unanswered = 0;
+      let weightedSum = 0, weightCount = 0;
+      const domains = {};
+
+      list.forEach(item => {
+        if (!domains[item.category]) domains[item.category] = { correct: 0, total: 0 };
+        domains[item.category].total += 1;
+        const c = state.answers[activity][item.id];
+        if (c === undefined) unanswered += 1;
+        else if (c === item.answer) {
+          correct += 1;
+          domains[item.category].correct += 1;
+          weightedSum += item.difficulty;
+          weightCount += 1;
+        } else {
+          wrong += 1;
+          weightedSum += (item.difficulty - 18);
+          weightCount += 1;
+        }
+      });
+
+      const total = list.length;
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+      const rit = weightCount > 0
+        ? Math.max(190, Math.min(250, Math.round((weightedSum / weightCount) + (pct - 50) * 0.22)))
+        : 190;
+      return { correct, wrong, unanswered, total, pct, rit, domains };
+    }
+
+    function checkActivity(activity) {
+      state.locked[activity] = true;
+      const s = computeStats(activity);
+
+      document.getElementById(`${activity}-score-banner`).classList.remove('hidden');
+      document.getElementById(`${activity}-score-summary`).textContent =
+        `${s.correct} / ${s.total} Correct (${s.wrong} wrong, ${s.unanswered} unanswered)`;
+      document.getElementById(`${activity}-rit-display`).textContent = s.rit;
+      document.getElementById(`${activity}-pct-display`).textContent = `${s.pct}%`;
+
+      const btn = document.getElementById(`${activity}-check-btn`);
+      btn.disabled = true;
+      btn.className = 'btn-3d btn-3d-dark px-6 py-3 rounded-xl font-black text-sm opacity-60 cursor-not-allowed';
+      btn.textContent = '🔒 Answers Locked';
+
+      renderActivity(activity);
+      updateProgressBar();
+      showToast(`${activity === 'reading' ? 'Activity 1' : 'Activity 2'} locked! Review explanations below.`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgressBar() {
+      const rList = QUESTION_BANKS.reading[state.mode.reading];
+      const lList = QUESTION_BANKS.language[state.mode.language];
+      const rAns = rList.filter(i => state.answers.reading[i.id] !== undefined).length;
+      const lAns = lList.filter(i => state.answers.language[i.id] !== undefined).length;
+      const total = rList.length + lList.length;
+      const pct = total ? Math.round(((rAns + lAns) / total) * 100) : 0;
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+      document.getElementById('overall-progress-text').textContent = `${pct}% (${rAns + lAns}/${total})`;
+    }
+
+    function submitAndShowResults() {
+      renderResultsDashboard();
+      goToSection('results');
+    }
+
+    function buildRecommendations(rStats, lStats, allDomains) {
+      const sorted = Object.entries(allDomains)
+        .map(([name, d]) => ({ name, pct: d.total ? Math.round((d.correct / d.total) * 100) : 0 }))
+        .sort((a, b) => a.pct - b.pct);
+      const w1 = sorted[0]?.name || 'Inference';
+      const w2 = sorted[1]?.name || 'Mechanics & Punctuation';
+      return [
+        { title: `1. Prioritize ${w1}`, desc: `This was your lowest-scoring domain. Spend 15 minutes reviewing missed items and naming why distractors fail.` },
+        { title: `2. Drill ${w2}`, desc: `Pair short targeted practice sets in ${w2} with written self-explanations to lock in the rule.` },
+        { title: '3. Box Contrast Words', desc: 'In Reading passages, spot words like "however," "yet," and "unlike"—the main point almost always follows.' },
+        { title: '4. Predict Vocab Before Peeking', desc: 'Cover answer choices on Vocabulary in Context items and plug in your own synonym first.' },
+        { title: '5. Run the Complete-Clause Test', desc: 'Before selecting a semicolon or colon, verify that the left side can stand alone as a complete sentence.' },
+        { title: '6. Read Full Sentences Aloud', desc: 'Silently reading your chosen Language in Use option inside the full sentence catches awkward flow immediately.' },
+        { title: '7. Manage Adaptive Pacing', desc: 'Don’t rush tough questions—NWEA MAP rewards steady focus and thoughtful elimination over speed.' },
+        { title: '8. Challenge the 43-Question Full Test', desc: `Reading Est. RIT: ${rStats.rit} | Language Est. RIT: ${lStats.rit}. Switch both activities to Full Test mode to track growth.` }
+      ];
+    }
+
+    function renderResultsDashboard() {
+      const name = document.getElementById('student-name').value.trim() || 'Student';
+      const date = document.getElementById('test-date').value || new Date().toISOString().split('T')[0];
+      document.getElementById('results-student-meta').textContent = `Student: ${name} • Date: ${date}`;
+
+      const r = computeStats('reading');
+      const l = computeStats('language');
+      const tc = r.correct + l.correct;
+      const tw = r.wrong + l.wrong;
+      const tu = r.unanswered + l.unanswered;
+      const tq = r.total + l.total;
+      const overallPct = tq ? Math.round((tc / tq) * 100) : 0;
+      const overallRit = Math.round((r.rit + l.rit) / 2);
+
+      document.getElementById('kpi-overall-pct').textContent = `${overallPct}%`;
+      document.getElementById('kpi-overall-raw').textContent = `${tc} / ${tq} correct`;
+      document.getElementById('kpi-overall-rit').textContent = overallRit;
+      document.getElementById('kpi-reading-pct').textContent = `${r.pct}%`;
+      document.getElementById('kpi-reading-rit').textContent = `Est. RIT: ${r.rit}`;
+      document.getElementById('kpi-language-pct').textContent = `${l.pct}%`;
+      document.getElementById('kpi-language-rit').textContent = `Est. RIT: ${l.rit}`;
+
+      let fb = '';
+      if (tc + tw === 0) fb = `No answers submitted yet, ${name}. Complete Activity 1 or Activity 2 to unlock full RIT analytics and charts.`;
+      else if (overallPct >= 85) fb = `Elite execution, ${name}! Your overall estimated RIT of ${overallRit} shows strong high school readiness across Reading and Language in Use.`;
+      else if (overallPct >= 65) fb = `Solid drive, ${name}. With an estimated RIT of ${overallRit}, tightening your two lowest skill strands will lift you into the top bracket.`;
+      else fb = `Good starting rep, ${name}. Review the wrong-answer explanations carefully and follow the 8 specific recommendations below to boost your next RIT score.`;
+      document.getElementById('overall-feedback-text').textContent = fb;
+
+      const allDomains = { ...r.domains, ...l.domains };
+      document.getElementById('recommendations-grid').innerHTML = buildRecommendations(r, l, allDomains).map(rec => `
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 border-l-4 border-l-jags-gold">
+          <div class="font-extrabold text-sm text-jags-teal dark:text-jags-goldBright">${rec.title}</div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">${rec.desc}</p>
+        </div>
+      `).join('');
+
+      if (typeof Chart === 'undefined') {
+        document.getElementById('chart-activity-fallback').classList.remove('hidden');
+        document.getElementById('chart-doughnut-fallback').classList.remove('hidden');
+        document.getElementById('chart-strands-fallback').classList.remove('hidden');
+        return;
+      }
+
+      const isDark = document.documentElement.classList.contains('dark');
+      const tickColor = isDark ? '#E2E8F0' : '#1E293B';
+      const gridColor = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.1)';
+
+      ['activity', 'doughnut', 'strands'].forEach(k => { if (state.charts[k]) state.charts[k].destroy(); });
+
+      state.charts.activity = new Chart(document.getElementById('chart-activity-bar'), {
+        type: 'bar',
+        data: {
+          labels: ['Reading', 'Language in Use', 'Overall'],
+          datasets: [{
+            label: 'Accuracy %',
+            data: [r.pct, l.pct, overallPct],
+            backgroundColor: ['#006778', '#D7A22A', '#10B981'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, max: 100, ticks: { color: tickColor }, grid: { color: gridColor } },
+            x: { ticks: { color: tickColor, font: { weight: 'bold' } }, grid: { display: false } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      state.charts.doughnut = new Chart(document.getElementById('chart-accuracy-doughnut'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Correct', 'Incorrect', 'Unanswered'],
+          datasets: [{
+            data: [tc, tw, tu],
+            backgroundColor: ['#10B981', '#EF4444', '#64748B'],
+            borderWidth: 2, borderColor: isDark ? '#0F172A' : '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { color: tickColor, font: { weight: 'bold' } } } }
+        }
+      });
+
+      const sLabels = Object.keys(allDomains);
+      const sData = sLabels.map(k => allDomains[k].total ? Math.round((allDomains[k].correct / allDomains[k].total) * 100) : 0);
+      state.charts.strands = new Chart(document.getElementById('chart-strands-bar'), {
+        type: 'bar',
+        data: {
+          labels: sLabels,
+          datasets: [{
+            label: 'Strand Accuracy %',
+            data: sData,
+            backgroundColor: ['#006778', '#D7A22A', '#008C9E', '#10B981', '#8B5CF6', '#F43F5E', '#06B6D4', '#F97316', '#3B82F6', '#EAB308', '#14B8A6'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, max: 100, ticks: { color: tickColor }, grid: { color: gridColor } },
+            x: { ticks: { color: tickColor, font: { size: 10 } }, grid: { display: false } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function printResults() {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.print();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const d = document.getElementById('test-date');
+      if (!d.value) d.value = new Date().toISOString().split('T')[0];
+
+      const savedTheme = localStorage.getItem('mr_rocha_jags_theme');
+      applyTheme(savedTheme ? savedTheme === 'dark' : false);
+
+      renderActivity('reading');
+      renderActivity('language');
+      updateProgressBar();
+    });
+  </script>
+</body>
+</html>
